@@ -47,6 +47,13 @@ export async function handleWebhook(body: WebhookBody): Promise<void> {
     const messageType = msg.type ?? '';
 
     if (!messageType || messageType === 'reaction' || messageType === 'status') return;
+
+    // Whitelist: se ALLOWED_PHONES estiver configurado, ignora outros números
+    if (config.allowedPhones.length > 0 && !config.allowedPhones.includes(chatId)) {
+        console.log(`[Webhook] Número não autorizado ignorado: ${chatId}`);
+        return;
+    }
+
     if (await isBlocked(chatId)) return;
 
     let messageText = '';

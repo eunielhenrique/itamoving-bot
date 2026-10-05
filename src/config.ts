@@ -44,6 +44,9 @@ export const config = {
 
     humanAgentPhone: optional('HUMAN_AGENT_PHONE', ''),
 
+    // Números autorizados (ex: "5511999991111,5511999992222"). Vazio = todos.
+    allowedPhones: optional('ALLOWED_PHONES', '').split(',').map(s => s.trim()).filter(Boolean),
+
     googleSheetsId: optional('GOOGLE_SHEETS_ID', ''),
     googleServiceAccount: optional('GOOGLE_SERVICE_ACCOUNT_JSON', '{}'),
 } as const;
