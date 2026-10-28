@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import Fastify from 'fastify';
 import { handleWebhook, type WebhookBody } from './webhook/handler.js';
+import { handleZernioWebhook, type ZernioWebhookBody } from './webhook/zernio-handler.js';
 import { redis } from './clients/redis.js';
 import { startReminderScheduler } from './schedulers/reminders.js';
 import { startFollowUpScheduler } from './schedulers/followup.js';
@@ -22,6 +23,14 @@ app.post<{ Body: WebhookBody }>('/webhook/itamoving', async (request, reply) => 
     reply.send({ ok: true });
     handleWebhook(request.body).catch((err) =>
         app.log.error({ err }, 'webhook handler error'),
+    );
+});
+
+// Zernio webhook (incoming WhatsApp via Zernio)
+app.post<{ Body: ZernioWebhookBody }>('/webhook/zernio', async (request, reply) => {
+    reply.send({ ok: true });
+    handleZernioWebhook(request.body).catch((err) =>
+        app.log.error({ err }, 'zernio webhook error'),
     );
 });
 

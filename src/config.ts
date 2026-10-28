@@ -49,4 +49,9 @@ export const config = {
 
     googleSheetsId: optional('GOOGLE_SHEETS_ID', ''),
     googleServiceAccount: optional('GOOGLE_SERVICE_ACCOUNT_JSON', '{}'),
+
+    zernio: {
+        apiKey: optional('ZERNIO_API_KEY', ''),
+        accountId: optional('ZERNIO_ACCOUNT_ID', ''),
+    },
 } as const;
